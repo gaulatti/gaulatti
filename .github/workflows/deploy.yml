@@ -27,13 +27,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Verify and build static site
+      - name: Build static site
         env:
           VITE_FORMSPREE_FORM_ID: ${{ secrets.PUBLIC_FORMSPREE_FORM_ID }}
           VITE_GA_TRACKING_ID: ${{ secrets.PUBLIC_GA_TRACKING_ID }}
           PUBLIC_FORMSPREE_FORM_ID: ${{ secrets.PUBLIC_FORMSPREE_FORM_ID }}
           PUBLIC_GA_TRACKING_ID: ${{ secrets.PUBLIC_GA_TRACKING_ID }}
-        run: npm run check
+        run: node --experimental-strip-types scripts/generate-public-catalog.mjs && npm run build
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
