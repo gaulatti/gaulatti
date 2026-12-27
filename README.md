@@ -76,7 +76,7 @@ I designed and built these projects independently, using my own resources. Each 
 | Project | Description | Stack |
 | ------- | ----------- | ----- |
 | **[Mistify](https://gaulatti.com/portfolio/mistify)** | A shared AI service for language detection, translation, classification, clustering, and recorded-media analysis. | Python, FastAPI, gRPC, PyTorch, Redis |
-| **[Colombo](https://gaulatti.com/portfolio/colombo)** | A Rust upload gateway that accepts photographs over FTP, FTPS, and HTTP, then delivers them to storage and a newsroom CMS. | Rust, FTP/FTPS, HTTP, AWS S3, PostgreSQL |
+| **[Colombo](https://gaulatti.com/portfolio/colombo)** | Photographers connect their camera, shoot, and the pictures arrive in the newsroom’s CMS, filed under the right assignment. | Rust, FTP/FTPS, HTTP, AWS S3, PostgreSQL |
 | **[Guggiana](https://gaulatti.com/portfolio/guggiana)** | An article-to-audio pipeline coordinating translation, speech synthesis, reusable language renditions, and audio assembly. | AWS Step Functions, Polly, DynamoDB, Python, TypeScript |
 | **[Monitor](https://gaulatti.com/portfolio/monitor)** | A workspace for following developing stories, grouping related coverage, and tracking events across multiple feeds. | Rust, React, PostgreSQL, pgvector |
 | **[Pompeii](https://gaulatti.com/portfolio/pompeii)** | A shared authentication and authorization service for application permissions, feature flags, and identity management. | Go, APIs, Authorization, Feature flags |
