@@ -63,7 +63,7 @@ test('every repository the manifest publishes is on the public allowlist', () =>
 });
 
 test('no entry links a host outside the ones the site vouches for', () => {
-  const allowedHosts = new Set(['github.com', 'broadway.gaulatti.com', 'alcantara.gaulatti.com', 'gaulatti.com']);
+  const allowedHosts = new Set(['github.com', 'blog.gaulatti.com', 'broadway.gaulatti.com', 'alcantara.gaulatti.com', 'gaulatti.com']);
   for (const project of publishedProjects()) {
     for (const link of project.links) {
       assert.ok(

@@ -307,11 +307,11 @@ export const projectStudies: Record<string, ProjectStudy> = {
   },
   colombo: {
     context: [
-      'Photographs often originate from equipment and networks that cannot participate in a modern browser upload flow. Cameras still use FTP, connections drop, and the newsroom CMS or storage can be temporarily unavailable. I wanted a gateway that accepts the equipment photographers already use while giving clients an honest, recoverable delivery contract.',
-      'An upload acknowledgement is therefore a durability boundary. It cannot mean the gateway merely received some bytes in memory, and it cannot imply that storage delivery and newsroom confirmation have already finished.'
+      'With Colombo, the photographer enters four settings in the camera once: the newsroom’s server, port, username, and a key from its CMS. After that, the camera sends each picture itself. The key tells the CMS which assignment the pictures belong to, so an editor finds them already filed.',
+      'Field networks drop, and storage or the CMS can be down at the worst moment. When the camera says a picture was sent, Colombo already has it safely on disk and keeps trying to deliver it while the photographer keeps shooting.'
     ],
     implementation: [
-      'I rewrote the gateway as one Rust process supporting FTP, explicit FTPS, and HTTP, with PostgreSQL tenant lookup and CMS-issued assignment/storage authority. Session credentials stay isolated even when multiple camera connections use the same username.',
+      'The server is one Rust process that speaks FTP, explicit FTPS, and HTTP. PostgreSQL holds the registered newsrooms, and each CMS issues the assignment and short-lived storage credentials. Every camera connection has its own credentials and its own private folder, even when colleagues share a username or their cameras use the same file names.',
       'Before returning success, the service hashes and fsyncs the file and its private operation context into an atomically installed spool entry. Fixed workers recover accepted and interrupted entries after restart. Stable storage keys and persisted delivery state separate S3 work from CMS notification retries.',
       'I also built durable receipts for mobile reconciliation, credential refresh within the upload budget, bounded retention, passive-port handling for camera clients, structured metrics, and local CMS/storage fixtures. The prior Java service remains available as a historical implementation.'
     ],
@@ -326,12 +326,12 @@ export const projectStudies: Record<string, ProjectStudy> = {
     ],
     references: [
       {
-        label: 'Durable upload and receipt contract',
-        href: 'https://github.com/gaulatti/colombo/blob/6ad0092062cd0f7094e9aefe74c2979678c512ee/README.md'
+        label: 'Colombo overview and documentation',
+        href: 'https://github.com/gaulatti/colombo/blob/644220b6278323c9a07422a7e291898ffe5db83f/README.md'
       },
       {
-        label: 'Upload worker and retained-spool scheduling',
-        href: 'https://github.com/gaulatti/colombo/blob/6ad0092062cd0f7094e9aefe74c2979678c512ee/src/upload.rs'
+        label: 'Upload worker and delivery retries',
+        href: 'https://github.com/gaulatti/colombo/blob/644220b6278323c9a07422a7e291898ffe5db83f/src/upload.rs'
       }
     ],
     workflow: {

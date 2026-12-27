@@ -76,20 +76,40 @@ export const portfolioCatalog: ProjectFact[] = [
   }),
   project({
     id: 'colombo',
-    accessNote: 'Self-hosted upload gateway. Run locally with the repository’s Docker setup.',
+    accessNote: 'Newsrooms run their own server and connect the CMS they already use. Try it locally with Docker.',
     art: { type: 'monitor', imageUrl: '/hero/colombo.avif' },
     name: 'Colombo',
-    subtitle: 'Reliable photo intake',
-    summary: 'A Rust upload gateway that accepts photographs over FTP, FTPS, and HTTP, then delivers them to storage and a newsroom CMS.',
+    subtitle: 'From the camera to the newsroom',
+    summary: 'Photographers connect their camera, shoot, and the pictures arrive in the newsroom’s CMS, filed under the right assignment.',
     surface: 'personal',
     tags: ['Rust', 'FTP/FTPS', 'HTTP', 'AWS S3', 'PostgreSQL'],
     repository: 'gaulatti/colombo',
+    links: [
+      { label: 'Source code', href: 'https://github.com/gaulatti/colombo', kind: 'repository' },
+      { label: 'Set up a camera', href: 'https://github.com/gaulatti/colombo/wiki/Camera-Setup', kind: 'article' },
+      { label: 'Connect a CMS', href: 'https://github.com/gaulatti/colombo/wiki/CMS-Integration', kind: 'article' },
+      {
+        label: 'The story behind Colombo',
+        href: 'https://blog.gaulatti.com/colombo-how-to-get-a-photo-from-the-ground-to-the-newsroom-in-15-seconds-1acf6d0c7005',
+        kind: 'article'
+      }
+    ],
     story: {
       problem:
-        'A photographer should be able to send an image from a camera in the field without losing it when a network, storage service, or downstream CMS becomes unavailable.',
+        'A photographer covering a live event has the picture, but the newsroom doesn’t. Getting it there usually means stopping to pull the card, open a laptop, and fill in an upload form while the event carries on.',
       contribution:
-        'I designed and implemented the upload gateway, including its Rust rewrite, durable acceptance boundary, and independent delivery retries.',
+        'I designed and built the whole path between the camera and the CMS: the upload server, its Rust rewrite, the delivery retries, and the contract that lets any CMS connect.',
       decisions: [
+        {
+          title: 'Use the camera as it is',
+          description:
+            'Many professional cameras can already send pictures over FTP, so photographers have nothing to install. FTP and explicit FTPS serve cameras, and HTTP gives apps the same acceptance contract.'
+        },
+        {
+          title: 'Let the newsroom keep its CMS',
+          description:
+            'Colombo asks for two HTTP endpoints: one checks the photographer’s key, the other hears that a picture has arrived. The CMS decides who can send, where pictures go, and how they are named. The documentation includes recipes for WordPress and for a CMS that can’t be modified.'
+        },
         {
           title: 'Acceptance is a durable promise',
           description:
@@ -99,11 +119,6 @@ export const portfolioCatalog: ProjectFact[] = [
           title: 'Separate delivery from notification',
           description:
             'S3 delivery and CMS callbacks are retried independently. Stable object keys and persisted delivery state avoid uploading the same accepted file again just because a callback failed.'
-        },
-        {
-          title: 'Support the equipment photographers use',
-          description:
-            'FTP and explicit FTPS support camera workflows; HTTP provides the same acceptance contract to newer clients. The earlier Java implementation remains in an archive branch.'
         }
       ],
       statusNote: 'The current implementation is Rust. The earlier Java version remains available in an archive branch.',
